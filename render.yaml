@@ -1,0 +1,71 @@
+# Render Blueprint: private MySQL + Spring Boot API (Docker) + Vite static UI.
+# MySQL runs as a private service (not free tier). See RENDER.md for manual steps and troubleshooting.
+#
+# After the API deploys, set Static Site env VITE_API_BASE_URL to your API URL (e.g. https://workintel-api.onrender.com) and redeploy the UI.
+
+services:
+  - type: pserv
+    name: workintel-mysql
+    runtime: docker
+    repo: https://github.com/render-examples/mysql.git
+    branch: main
+    plan: starter
+    disk:
+      name: mysql-data
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_DATABASE
+        value: workintel
+      - key: MYSQL_USER
+        value: workintel
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+
+  - type: web
+    name: workintel-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MYSQL_HOST
+        fromService:
+          name: workintel-mysql
+          type: pserv
+          property: host
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DATABASE
+        value: workintel
+      - key: DB_USERNAME
+        fromService:
+          name: workintel-mysql
+          type: pserv
+          envVarKey: MYSQL_USER
+      - key: DB_PASSWORD
+        fromService:
+          name: workintel-mysql
+          type: pserv
+          envVarKey: MYSQL_PASSWORD
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: web
+    name: workintel-ui
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false

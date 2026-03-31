@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-surface-50 text-slate-900;
+  }
+
+  ::selection {
+    @apply bg-brand-200/80 text-brand-950;
+  }
+}
+
+@layer components {
+  .ui-page {
+    @apply space-y-8 pb-12 sm:space-y-10 sm:pb-16;
+  }
+
+  .ui-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-card backdrop-blur-sm transition-all duration-300 ease-out sm:p-8;
+    @apply shadow-inner-soft;
+  }
+
+  .ui-card-interactive {
+    @apply ui-card cursor-default hover:-translate-y-0.5 hover:border-brand-200/80 hover:shadow-card-hover;
+  }
+
+  .ui-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+
+  .ui-input {
+    @apply w-full rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition-all duration-200 ease-out;
+    @apply placeholder:text-slate-400 hover:border-slate-300 hover:shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15;
+  }
+
+  .ui-textarea {
+    @apply ui-input min-h-[100px] resize-y;
+  }
+
+  .ui-select {
+    @apply ui-input cursor-pointer appearance-none bg-[length:1rem] bg-[right_0.75rem_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-all duration-200 ease-out;
+    @apply hover:from-brand-700 hover:to-brand-600 hover:shadow-lg hover:shadow-brand-600/30 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .ui-btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-slate-900/30 transition-all duration-200 ease-out;
+    @apply hover:from-slate-800 hover:to-slate-700 hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 ease-out;
+    @apply hover:border-brand-200 hover:bg-gradient-to-br hover:from-white hover:to-brand-50/50 hover:shadow-md active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .ui-btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium text-brand-600 transition-all duration-200 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.98];
+  }
+
+  .ui-btn-danger {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium text-red-600 transition-colors duration-200 hover:bg-red-50;
+  }
+
+  .ui-table-wrap {
+    @apply overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-card backdrop-blur-sm;
+  }
+
+  .ui-alert-success {
+    @apply animate-fade-in-up rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/95 to-cyan-50/40 px-5 py-4 text-sm text-emerald-900 shadow-sm;
+  }
+
+  .ui-alert-error {
+    @apply animate-fade-in-up rounded-xl border border-red-200/80 bg-gradient-to-r from-red-50/95 to-orange-50/30 px-5 py-4 text-sm text-red-900 shadow-sm;
+  }
+
+  .ui-pagination {
+    @apply flex flex-col gap-3 border-t border-slate-100/90 bg-gradient-to-b from-slate-50/80 to-white/60 px-4 py-4 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6;
+  }
+
+  .login-bg {
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(at 40% 18%, rgb(99 102 241 / 0.16) 0px, transparent 52%),
+      radial-gradient(at 82% 8%, rgb(6 182 212 / 0.12) 0px, transparent 48%),
+      radial-gradient(at 8% 62%, rgb(139 92 246 / 0.1) 0px, transparent 46%),
+      radial-gradient(at 96% 88%, rgb(79 70 229 / 0.08) 0px, transparent 42%);
+    background-size: 100% 100%;
+    animation: login-mesh-shift 24s ease-in-out infinite;
+  }
+
+  /* App shell: subtle depth behind scrollable content */
+  .app-content-glow {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(99 102 241 / 0.07), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 50%, rgb(6 182 212 / 0.05), transparent),
+      radial-gradient(ellipse 50% 35% at 0% 80%, rgb(139 92 246 / 0.04), transparent);
+  }
+
+  .page-title-accent {
+    @apply relative pl-4 before:absolute before:left-0 before:top-1 before:h-[calc(100%-0.25rem)] before:w-1 before:rounded-full before:bg-gradient-to-b before:from-brand-500 before:via-violet-500 before:to-cyan-500;
+  }
+}
+
+@keyframes login-mesh-shift {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ui-card-interactive:hover {
+    transform: none;
+  }
+}
